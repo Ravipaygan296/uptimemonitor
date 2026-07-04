@@ -39,17 +39,19 @@ async def do_ping(url_record: MonitoredURL, db: Session):
     url_record.last_checked_at = datetime.now()
     db.commit()
 
-# runs inside scheduler thread - need to spin up event loop manually
+# APScheduler runs this in a thread pool. Need a fresh event loop per thread.
 def run_all_checks():
     db = SessionLocal()
     try:
         urls = db.query(MonitoredURL).all()
         for u in urls:
             try:
-                asyncio.get_event_loop().run_until_complete(do_ping(u, db))
+                loop = asyncio.new_event_loop()
+                asyncio.set_event_loop(loop)
+                loop.run_until_complete(do_ping(u, db))
+                loop.close()
             except Exception as ex:
-                # print(f"ping failed for {u.url}: {ex}")
-                pass  # silently fail for now, maybe log later
+                print(f"[pinger] failed for {u.url}: {ex}")
     finally:
         db.close()
 
@@ -62,6 +64,7 @@ def start_scheduler(interval_seconds: int = 60):
             replace_existing=True,
         )
         scheduler.start()
+        print(f"[pinger] started, interval={interval_seconds}s")
 
 def shutdown_scheduler():
     if scheduler.running:
