@@ -87,9 +87,9 @@ resource "aws_ecs_service" "backend" {
 ## How I built this (AI log)
 
 **Tools used:**
-- Cursor IDE with Claude 3.5 Sonnet
-- GitHub Copilot for small autocomplete stuff
-
+-IDE: VS Code (my daily driver)
+-Primary LLM: Claude 3.5 Sonnet (web + API)
+-Autocomplete: GitHub Copilot for small stuff
 **What I asked for:**
 
 1. *"fastapi backend for uptime monitor. sqlite, sqlalchemy, apscheduler to ping urls every 60s. rest endpoints for add/list/delete urls and fetch checks."*
