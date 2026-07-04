@@ -1,12 +1,4 @@
-Here's your final submission document with the explicit testing confirmation:
 
-**[Download SUBMISSION_FINAL.md](sandbox:///mnt/agents/output/SUBMISSION_FINAL.md)**
-
----
-
-Or copy-paste this directly into your application form:
-
----
 
 # Submission: Uptime Monitor MVP
 
