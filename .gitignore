@@ -1,0 +1,25 @@
+# python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.env
+venv/
+
+# node
+node_modules/
+dist/
+*.log
+
+# ide
+.vscode/
+.idea/
+*.swp
+
+# db
+*.db
+*.sqlite
+
+# os
+.DS_Store
+Thumbs.db
