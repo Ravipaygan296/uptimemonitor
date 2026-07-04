@@ -158,6 +158,4 @@ resource "aws_ecs_service" "backend" {
 - **LinkedIn:** linkedin.com/in/ravipayghan
 - **GitHub:** github.com/ravipayghan
 
----
 
-**Paste this + the repo link. You're done.** 🚀
